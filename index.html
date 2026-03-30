@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human-Computer Interaction in Conversational AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 40px auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideInUp 0.8s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide:nth-child(even) {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+        }
+
+        .slide:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes slideInUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin: 25px 0 15px;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .slide li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .slide p {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            text-align: justify;
+        }
+
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 0;
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .title-slide .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .slide {
+                margin: 20px auto;
+                padding: 30px 20px;
+            }
+
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .slide h2 {
+                font-size: 2rem;
+            }
+
+            .slide h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title-slide h1 {
+                font-size: 2rem;
+            }
+
+            .slide {
+                padding: 20px 15px;
+            }
+
+            .slide h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Scroll progress indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+    
+    <div class="container">
+        <!-- Title Section -->
+        <section class="slide title-slide">
+            <h1>Human-Computer Interaction<br>in Conversational AI</h1>
+            <p class="subtitle">Designing Natural and Intuitive Conversations</p>
+            <p class="tagline">Bridging the gap between human communication and intelligent systems</p>
+        </section>
+
+        <!-- Introduction -->
+        <section class="slide">
+            <h2>Introduction</h2>
+            <h3>What is Human-Computer Interaction (HCI)?</h3>
+            <p>HCI is the study and design of how people interact with computers and computational systems. It focuses on creating user-friendly interfaces that are intuitive, efficient, and satisfying.</p>
+
+            <h3>What is Conversational AI?</h3>
+            <p>Conversational AI refers to AI systems that understand, process, and respond to human language in a natural, conversational manner, typically through text or voice interfaces.</p>
+
+            <h3>Why HCI Matters</h3>
+            <ul>
+                <li>Improves user satisfaction and engagement</li>
+                <li>Reduces cognitive load and frustration</li>
+                <li>Enables more natural communication</li>
+                <li>Critical for adoption and success of AI systems</li>
+            </ul>
+        </section>
+
+        <!-- Evolution of HCI -->
+        <section class="slide">
+            <h2>Evolution of HCI</h2>
+            <ul>
+                <li><strong>Early Interfaces:</strong> Command-line (DOS, Unix terminals) - required technical expertise</li>
+                <li><strong>Graphical User Interfaces (GUI):</strong> Windows, Mac OS - mouse-driven point-and-click</li>
+                <li><strong>Conversational Interfaces:</strong> Chatbots, voice assistants like Siri, Alexa</li>
+                <li><strong>AI-Driven Evolution:</strong> Natural language understanding enables human-like interaction</li>
+            </ul>
+        </section>
+
+        <!-- Conversational AI Overview -->
+        <section class="slide">
+            <h2>Conversational AI Overview</h2>
+            <h3>Core Components</h3>
+            <ul>
+                <li><strong>Natural Language Processing (NLP):</strong> Understanding and generating human language</li>
+                <li><strong>Machine Learning (ML):</strong> Learning from conversations to improve responses</li>
+                <li><strong>Dialogue Management:</strong> Maintaining conversation context and flow</li>
+            </ul>
+
+            <h3>Applications</h3>
+            <ul>
+                <li>Customer service chatbots</li>
+                <li>Virtual personal assistants</li>
+                <li>Smart home devices</li>
+                <li>E-commerce recommendation systems</li>
+            </ul>
+        </section>
+
+        <!-- Key Principles -->
+        <section class="slide">
+            <h2>Key HCI Principles in Conversational AI</h2>
+            <ul>
+                <li><strong>Usability:</strong> Easy to use, quick to learn, efficient</li>
+                <li><strong>Accessibility:</strong> Works for all users including those with disabilities</li>
+                <li><strong>User-Centered Design:</strong> Designed around user needs and behaviors</li>
+                <li><strong>Feedback Design:</strong> Clear responses, confirmations, status updates</li>
+                <li><strong>Context Awareness:</strong> Remembers conversation history and user preferences</li>
+            </ul>
+        </section>
+
+        <!-- Interaction Design -->
+        <section class="slide">
+            <h2>Interaction Design in Conversational Systems</h2>
+            <h3>Designing Natural Conversations</h3>
+            <ul>
+                <li>Use casual, friendly language</li>
+                <li>Employ conversational markers (um, well, you know)</li>
+                <li>Avoid robotic responses</li>
+            </ul>
+
+            <h3>Handling Dialogue Flow</h3>
+            <ul>
+                <li>Proper turn-taking mechanisms</li>
+                <li>Error recovery strategies</li>
+                <li>Clarification when understanding fails</li>
+                <li>Personalization based on user history</li>
+            </ul>
+        </section>
+
+        <!-- Core Technologies -->
+        <section class="slide">
+            <h2>Core Technologies</h2>
+            <ul>
+                <li><strong>NLP:</strong> Tokenization, POS tagging, named entity recognition, semantic analysis</li>
+                <li><strong>Machine Learning:</strong> Intent classification, entity extraction, dialogue state tracking</li>
+                <li><strong>Speech Technologies:</strong> Automatic Speech Recognition (ASR), Text-to-Speech (TTS)</li>
+                <li><strong>Sentiment Analysis:</strong> Detecting user emotions and tone</li>
+                <li><strong>Context Management:</strong> Session tracking, user profile integration</li>
+            </ul>
+        </section>
+
+        <!-- Working Mechanism -->
+        <section class="slide">
+            <h2>Working Mechanism</h2>
+            <ul>
+                <li><strong>1. User Input:</strong> Text typing or voice command</li>
+                <li><strong>2. Preprocessing:</strong> Tokenization, normalization, language detection</li>
+                <li><strong>3. NLP Processing:</strong> Intent recognition, entity extraction</li>
+                <li><strong>4. Dialogue Management:</strong> Context analysis, response generation</li>
+                <li><strong>5. Output:</strong> Natural language response via text or speech</li>
+            </ul>
+        </section>
+
+        <!-- Challenges -->
+        <section class="slide">
+            <h2>Challenges in HCI for Conversational AI</h2>
+            <ul>
+                <li><strong>Language Ambiguity:</strong> Same words can have multiple meanings</li>
+                <li><strong>Emotional Understanding:</strong> Sarcasm, tone, cultural nuances</li>
+                <li><strong>Privacy Concerns:</strong> Conversation data storage and usage</li>
+                <li><strong>Context Maintenance:</strong> Long-term conversation memory</li>
+                <li><strong>Edge Cases:</strong> Unexpected inputs, multilingual users</li>
+            </ul>
+        </section>
+
+        <!-- Advantages -->
+        <section class="slide">
+            <h2>Advantages</h2>
+            <ul>
+                <li><strong>Natural Interaction:</strong> Talk like humans, no special syntax needed</li>
+                <li><strong>High Engagement:</strong> Conversational flow keeps users interested</li>
+                <li><strong>Accessibility:</strong> Voice interfaces for visually impaired</li>
+                <li><strong>Multitasking:</strong> Hands-free operation while doing other tasks</li>
+                <li><strong>24/7 Availability:</strong> Always ready to assist</li>
+            </ul>
+        </section>
+
+        <!-- Real-World Applications -->
+        <section class="slide">
+            <h2>Real-World Applications</h2>
+            <ul>
+                <li><strong>Customer Support:</strong> Zendesk, Intercom chatbots</li>
+                <li><strong>Virtual Assistants:</strong> Siri, Google Assistant, Alexa</li>
+                <li><strong>Healthcare:</strong> Symptom checkers, appointment scheduling</li>
+                <li><strong>Education:</strong> Personalized tutors, language learning</li>
+                <li><strong>E-commerce:</strong> Product recommendations, order tracking</li>
+            </ul>
+        </section>
+
+        <!-- Future Trends -->
+        <section class="slide">
+            <h2>Future Trends</h2>
+            <ul>
+                <li><strong>Emotion-Aware AI:</strong> Detecting and responding to emotions</li>
+                <li><strong>Multimodal Interaction:</strong> Text + voice + visual + gesture</li>
+                <li><strong>Human-like Conversations:</strong> More sophisticated dialogue capabilities</li>
+                <li><strong>AR/VR Integration:</strong> Conversational agents in virtual environments</li>
+                <li><strong>Proactive Assistance:</strong> AI initiates helpful conversations</li>
+            </ul>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="slide">
+            <h2>Conclusion</h2>
+            <ul>
+                <li><strong>Critical Importance:</strong> HCI determines success of conversational AI</li>
+                <li><strong>User-Centric Focus:</strong> Design for real human needs and behaviors</li>
+                <li><strong>Continuous Evolution:</strong> Technology + user feedback drives improvement</li>
+                <li><strong>Future Promise:</strong> More natural, helpful, empathetic AI companions</li>
+            </ul>
+            <p style="text-align: center; font-size: 1.2rem; font-weight: bold; margin-top: 30px; color: #667eea;">
+                Thank you!
+            </p>
+        </section>
+    </div>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        });
+
+        // Smooth slide animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide').forEach(slide => {
+            observer.observe(slide);
+        });
+    </script>
+</body>
+</html>
